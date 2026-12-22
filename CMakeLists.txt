@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(seyir VERSION 1.0.0 LANGUAGES CXX)
+project(seyir VERSION 1.0.1 LANGUAGES CXX)
 
 option(SEYIR_WARNINGS_AS_ERRORS "Derleyici uyarılarını hata say" ON)
 
