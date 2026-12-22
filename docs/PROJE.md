@@ -97,6 +97,7 @@ Tüm mantık `seyir_core` kütüphanesinde durur, `main.cpp` yalnızca onu çağ
 - **Denetim:** PID, `χ_d` ile gerçek yer rotası arasındaki farktan yatış açısı `φ` üretir. Fark her zaman ±180° aralığına indirgenir.
 - **Dönüş:** `ψ' = g · tan(φ) / V`. `V` hava hızıdır ve sabittir.
 - **Rüzgâr:** Yer hızı, hava hızı vektörü ile rüzgâr vektörünün toplamıdır. Rüzgâr hızı hava hızından küçük olmalıdır.
+- **İrtifa:** Hedef irtifa bacağın iki ucu arasında doğrusal değişir. Tırmanma hızı, irtifa farkıyla orantılıdır ve araç sınırına kırpılır.
 - **Waypoint geçişi:** Araç yakalama yarıçapına girince veya waypoint'ten geçen dik çizgiyi aşınca sonraki bacağa geçilir. İkinci koşul, ıskalanan waypoint'in çevresinde sonsuz dönmeyi önler.
 
 ## 8. Dosya biçimleri
