@@ -147,6 +147,28 @@ void warn_about_short_legs(const Mission& mission, const VehicleLimits& limits,
     }
 }
 
+// Yakalama yarıçapı ve tırmanma gecikmesi küçük farklara yol açar; bunlar normaldir.
+constexpr double kAltitudeToleranceM = 20.0;
+
+void warn_about_missed_altitudes(const Mission& mission, const SimulationResult& result,
+                                 std::ostream& err) {
+    for (std::size_t i = 0; i < result.telemetry.size(); ++i) {
+        const TelemetrySample& sample = result.telemetry[i];
+        const bool last = i + 1 == result.telemetry.size();
+        const bool passed = last ? result.status == SimulationStatus::completed
+                                 : result.telemetry[i + 1].active_waypoint !=
+                                       sample.active_waypoint;
+        const Waypoint& waypoint = mission[sample.active_waypoint];
+        if (passed &&
+            std::abs(sample.vehicle.altitude_m - waypoint.altitude_m) > kAltitudeToleranceM) {
+            err << "Uyarı: " << waypoint.name << " irtifasına ulaşılamadı (hedef "
+                << std::lround(waypoint.altitude_m) << " m, geçiş "
+                << std::lround(sample.vehicle.altitude_m)
+                << " m); bacak, tırmanma sınırına göre çok dik\n";
+        }
+    }
+}
+
 int run(const std::vector<std::string>& args, std::ostream& out, std::ostream& err) {
     const Options options = parse_options(args);
     if (options.help) {
@@ -165,6 +187,7 @@ int run(const std::vector<std::string>& args, std::ostream& out, std::ostream& e
     const Mission mission = load_mission(*options.mission);
     const SimulationResult result = simulate(mission, options.simulation);
     warn_about_short_legs(mission, options.simulation.limits, err);
+    warn_about_missed_altitudes(mission, result, err);
     if (options.csv) {
         save_csv(*options.csv, result);
     }
