@@ -21,6 +21,7 @@ add_library(seyir_core STATIC
   src/geo.cpp
   src/guidance.cpp
   src/mission.cpp
+  src/output.cpp
   src/pid.cpp
   src/simulator.cpp
   src/vehicle.cpp

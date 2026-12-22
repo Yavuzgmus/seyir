@@ -15,6 +15,7 @@ add_executable(seyir_tests
   geo_test.cpp
   guidance_test.cpp
   mission_test.cpp
+  output_test.cpp
   pid_test.cpp
   simulator_test.cpp
   vehicle_test.cpp
