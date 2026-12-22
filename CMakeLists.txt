@@ -22,6 +22,7 @@ add_library(seyir_core STATIC
   src/guidance.cpp
   src/mission.cpp
   src/pid.cpp
+  src/simulator.cpp
   src/vehicle.cpp
   src/version.cpp)
 target_include_directories(seyir_core PUBLIC include)
