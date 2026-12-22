@@ -121,7 +121,7 @@ Açılar derece, uzunluklar metre, hızlar m/s cinsindendir. `active_wp`, hedef 
 
 **KML** (çıktı): Waypoint'ler ile planlanan rota ve uçulan iz yazılır; dosya Google Earth'te açılabilir. İrtifalar yerden yükseklik olarak gösterilir.
 
-## 9. Planlanan kullanım
+## 9. Kullanım
 
 ```
 seyir --mission gorev.csv --speed 20 --wind-speed 5 --wind-from 270 --csv ucus.csv --kml ucus.kml
