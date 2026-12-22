@@ -73,3 +73,7 @@ Hazır görevler [examples](examples) klasöründedir: `gorev.csv`, `duz-bacak.c
 
 - [Proje dokümanı, akış şemaları ve ölçümler](docs/PROJE.md)
 - [İş paketleri](docs/IS_PAKETLERI.md)
+
+## Lisans
+
+[MIT lisansı](LICENSE) ile yayımlanır.
