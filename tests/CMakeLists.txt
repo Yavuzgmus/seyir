@@ -13,6 +13,7 @@ include(GoogleTest)
 
 add_executable(seyir_tests
   geo_test.cpp
+  guidance_test.cpp
   mission_test.cpp
   pid_test.cpp
   vehicle_test.cpp
