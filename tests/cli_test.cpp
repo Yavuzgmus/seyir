@@ -154,12 +154,13 @@ TEST_F(Cli, WarnsAboutLegsShorterThanTurnDiameter) {
 
 TEST_F(Cli, WarnsAboutUnreachableAltitudes) {
     std::ofstream(fs::u8path(file("dik.csv")))
-        << "name,lat,lon,alt\nA,39.9,32.8,0\nB,39.91,32.8,2000\nC,39.92,32.8,150\n";
+        << "name,lat,lon,alt\nA,39.9,32.8,0\nB,39.91,32.8,100\nC,39.92,32.8,2000\nD,39.93,32.8,2000\n";
     const CliResult result = run({"--mission", file("dik.csv")});
     EXPECT_EQ(result.code, 0) << result.err;
-    EXPECT_TRUE(contains(result.err, "Uyarı: B irtifasına ulaşılamadı (hedef 2000 m"))
+    EXPECT_TRUE(contains(result.err, "Uyarı: C irtifasına ulaşılamadı (hedef 2000 m"))
         << result.err;
-    EXPECT_FALSE(contains(result.err, "C irtifasına")) << result.err;
+    EXPECT_TRUE(contains(result.err, "Uyarı: D irtifasına")) << result.err;
+    EXPECT_FALSE(contains(result.err, "B irtifasına")) << result.err;
     // Süre dolduğunda geçilmeyen waypoint için uyarı verilmez.
     const CliResult timed_out = run({"--mission", file("dik.csv"), "--max-time", "5"});
     EXPECT_EQ(timed_out.code, 2);
