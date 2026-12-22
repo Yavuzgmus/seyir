@@ -12,7 +12,6 @@
 namespace seyir {
 namespace {
 
-// Bilgisayarın dil ayarından bağımsız olarak ondalık ayırıcı noktadır.
 class Text {
 public:
     Text() { stream_.imbue(std::locale::classic()); }
@@ -32,7 +31,6 @@ public:
         stream_ << std::fixed << std::setprecision(decimals) << rounded;
         return *this;
     }
-    // 359.9996 gibi değerler 360.000 yerine 0.000 yazılır.
     Text& direction(double radians) {
         const double degrees = rad_to_deg(radians);
         return number(degrees >= 359.9995 ? 0.0 : degrees, 3);
@@ -43,7 +41,6 @@ private:
     std::ostringstream stream_;
 };
 
-// text[start] konumundaki geçerli UTF-8 karakterinin uzunluğu; geçersizse 0.
 std::size_t utf8_length(std::string_view text, std::size_t start) {
     const auto byte = [&](std::size_t i) { return static_cast<unsigned char>(text[i]); };
     const unsigned char first = byte(start);
@@ -69,7 +66,6 @@ std::size_t utf8_length(std::string_view text, std::size_t start) {
     return overlong_or_invalid ? 0 : length;
 }
 
-// XML'de yazılamayan karakterleri kaçırır, geçersiz baytları U+FFFD yapar.
 std::string escape_xml(std::string_view text) {
     constexpr std::string_view kReplacement = "\xEF\xBF\xBD";
     std::string escaped;

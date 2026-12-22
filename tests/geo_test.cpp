@@ -22,7 +22,6 @@ TEST(GeoDistance, OneDegreeOfLatitude) {
 
 TEST(GeoDistance, LongitudeShrinksWithLatitude) {
     EXPECT_NEAR(distance(point_deg(0, 0), point_deg(0, 1)), 111'195.0, 1.0);
-    // 60 derecede cos(60) = 0.5; büyük daire paralelden biraz kısadır.
     EXPECT_NEAR(distance(point_deg(60, 0), point_deg(60, 1)), 55'597.0, 3.0);
 }
 
@@ -75,7 +74,6 @@ TEST(GeoAngle, WrapPiBoundaries) {
     EXPECT_DOUBLE_EQ(wrap_pi(-kPi), kPi);
     EXPECT_NEAR(rad_to_deg(wrap_pi(deg_to_rad(181))), -179.0, 1e-9);
     EXPECT_NEAR(rad_to_deg(wrap_pi(deg_to_rad(-181))), 179.0, 1e-9);
-    // 350 dereceden 10 dereceye en kısa dönüş +20 derecedir.
     EXPECT_NEAR(rad_to_deg(wrap_pi(deg_to_rad(10 - 350))), 20.0, 1e-9);
     EXPECT_NEAR(rad_to_deg(wrap_pi(deg_to_rad(725))), 5.0, 1e-9);
 }

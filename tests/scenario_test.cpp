@@ -1,4 +1,3 @@
-// Uçtan uca senaryolar: örnek görevler varsayılan ayarlarla uçurulur.
 #include <gtest/gtest.h>
 
 #include <algorithm>
@@ -25,7 +24,6 @@ SimulationResult fly(const Mission& mission, double wind_speed, double wind_from
     return simulate(mission, config);
 }
 
-// Bacağın son yarısındaki en büyük mutlak sapma: araç rotaya oturmuş olmalıdır.
 double settled_cross_track(const SimulationResult& result, std::size_t waypoint) {
     std::vector<double> leg;
     for (const TelemetrySample& sample : result.telemetry) {
@@ -71,7 +69,6 @@ TEST(Scenario, SharpTurns) {
     }
 }
 
-// Rota takibi yalnızca varsayılan hızda değil, farklı hızlarda da oturmalı.
 TEST(Scenario, SettlesAtDifferentAirspeeds) {
     for (const double airspeed : {12.0, 20.0, 35.0, 60.0}) {
         const GeoPoint start{deg_to_rad(39.9), deg_to_rad(32.8)};

@@ -9,9 +9,9 @@ namespace seyir {
 namespace {
 
 struct LegPosition {
-    double length = 0.0;       // bacak uzunluğu, m
-    double along = 0.0;        // bacak başından izdüşüme uzaklık, m
-    double cross_track = 0.0;  // m, sağda pozitif
+    double length = 0.0;
+    double along = 0.0;
+    double cross_track = 0.0;
 };
 
 LegPosition locate(const GeoPoint& from, const GeoPoint& to, const GeoPoint& position) {

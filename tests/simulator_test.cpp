@@ -66,7 +66,6 @@ TEST(Simulator, ReturnsToTheLineInCrosswind) {
     ASSERT_EQ(result.status, SimulationStatus::completed);
     const TelemetrySample& last = result.telemetry.back();
     EXPECT_LT(std::abs(last.cross_track_m), 5.0);
-    // Batı rüzgârında rotada kalmak için burun batıya dönük olmalı: asin(5/20).
     EXPECT_NEAR(wrap_pi(last.vehicle.heading), -std::asin(5.0 / 20.0), 0.02);
     EXPECT_NEAR(wrap_pi(last.course), 0.0, 0.02);
     EXPECT_NEAR(last.ground_speed, std::sqrt(20.0 * 20.0 - 5.0 * 5.0), 0.1);

@@ -6,7 +6,6 @@
 namespace seyir {
 namespace {
 
-// Hatalı ayarların belleği doldurmasını önler.
 constexpr double kMaxSteps = 10'000'000.0;
 
 void validate(const Mission& mission, const SimulationConfig& config) {
@@ -47,7 +46,6 @@ SimulationResult simulate(const Mission& mission, const SimulationConfig& config
     SimulationResult result;
     std::size_t previous_waypoint = 1;
     for (std::size_t step = 0;; ++step) {
-        // Çarpma, dt'yi tekrar tekrar toplamanın yuvarlama hatasını önler.
         const double time = static_cast<double>(step) * config.time_step_s;
         const VehicleState& state = vehicle.state();
         const GuidanceOutput target = guidance.update(state.position);
@@ -64,7 +62,7 @@ SimulationResult simulate(const Mission& mission, const SimulationConfig& config
         }
 
         if (target.active_waypoint != previous_waypoint) {
-            course_pid.reset();  // yeni bacağın hata sıçraması türeve yansımasın
+            course_pid.reset();
             previous_waypoint = target.active_waypoint;
         }
         const double course_error = wrap_pi(target.desired_course - velocity.course());

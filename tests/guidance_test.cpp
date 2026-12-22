@@ -14,7 +14,6 @@ GeoPoint offset(const GeoPoint& from, double bearing_deg, double meters) {
     return destination(from, deg_to_rad(bearing_deg), meters);
 }
 
-// Önce 1000 m kuzey, sonra 1000 m doğu.
 Mission l_shaped() {
     const GeoPoint corner = offset(kStart, 0, 1000);
     return {{"A", kStart, 100.0}, {"B", corner, 200.0}, {"C", offset(corner, 90, 1000), 200.0}};
@@ -43,7 +42,6 @@ TEST(Guidance, DesiredCourseEqualsLegCourseOnTheLine) {
 TEST(Guidance, SteersBackTowardsTheLine) {
     Guidance guidance(l_shaped(), {60.0, 30.0});
     const GeoPoint middle = offset(kStart, 0, 500);
-    // Sapma ileri bakış mesafesine eşitse düzeltme 45 derecedir.
     EXPECT_NEAR(degrees_between(guidance.update(offset(middle, 90, 60)).desired_course, 0.0),
                 -45.0, 0.05);
     EXPECT_NEAR(degrees_between(guidance.update(offset(middle, 270, 60)).desired_course, 0.0),
@@ -71,7 +69,6 @@ TEST(Guidance, CaptureRadiusSwitchesLeg) {
 
 TEST(Guidance, PerpendicularLineSwitchesLegWhenWaypointIsMissed) {
     Guidance guidance(l_shaped(), {60.0, 30.0});
-    // Waypoint'in 200 m solunda: yarıçapın dışında.
     const GeoPoint corner = offset(kStart, 0, 1000);
     const GeoPoint left = offset(corner, 270, 200);
     EXPECT_EQ(guidance.update(offset(left, 180, 5)).active_waypoint, 1u);
