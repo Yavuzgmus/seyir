@@ -50,7 +50,6 @@ void Vehicle::step(double bank_command, double climb_rate_command, double dt) {
         std::clamp(climb_rate_command, -limits_.max_climb_rate, limits_.max_climb_rate);
     const double turn = kGravity * std::tan(state_.bank) / limits_.airspeed * dt;
 
-    // Adımın ortasındaki yön, dönüşlerde Euler yönteminden daha doğrudur.
     const GroundVelocity velocity = velocity_at(state_.heading + turn / 2.0);
     state_.position =
         destination(state_.position, velocity.course(), velocity.speed() * dt);
@@ -63,7 +62,6 @@ GroundVelocity Vehicle::ground_velocity() const noexcept {
 }
 
 GroundVelocity Vehicle::velocity_at(double heading) const noexcept {
-    // Rüzgâr "from" yönünden gelir, yani ters yöne doğru iter.
     return {limits_.airspeed * std::cos(heading) - wind_.speed * std::cos(wind_.from),
             limits_.airspeed * std::sin(heading) - wind_.speed * std::sin(wind_.from)};
 }

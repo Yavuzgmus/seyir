@@ -14,20 +14,14 @@ struct GeoPoint {
     double lon = 0.0;
 };
 
-// Açıyı (-pi, pi] aralığına indirger.
 double wrap_pi(double angle) noexcept;
 
-// Açıyı [0, 2*pi) aralığına indirger.
 double wrap_two_pi(double angle) noexcept;
 
-// İki nokta arasındaki büyük daire mesafesi (haversine), metre.
 double distance(const GeoPoint& from, const GeoPoint& to) noexcept;
 
-// from noktasından to noktasına başlangıç yönü, [0, 2*pi).
-// 0 kuzeydir ve saat yönünde artar. Noktalar aynıysa 0 döner.
 double initial_bearing(const GeoPoint& from, const GeoPoint& to) noexcept;
 
-// from noktasından verilen yönde ve mesafede (metre) ulaşılan nokta.
 GeoPoint destination(const GeoPoint& from, double bearing, double distance_m) noexcept;
 
 }  // namespace seyir

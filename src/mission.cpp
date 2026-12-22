@@ -12,7 +12,6 @@ namespace {
 
 constexpr std::string_view kHeader = "name,lat,lon,alt";
 constexpr std::size_t kColumnCount = 4;
-// Bundan yakın iki nokta arasında anlamlı bir yön hesaplanamaz.
 constexpr double kMinLegM = 0.01;
 
 std::string_view trim(std::string_view text) {

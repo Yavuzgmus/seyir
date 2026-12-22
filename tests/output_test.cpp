@@ -77,9 +77,8 @@ TEST(Output, KmlContainsPlanTrackAndWaypoints) {
     const std::string text = kml(mission_named("A"));
     EXPECT_TRUE(contains(text, "Planlanan rota"));
     EXPECT_TRUE(contains(text, "Uçulan iz"));
-    // KML sırası boylam, enlem, irtifadır.
-    EXPECT_TRUE(contains(text, "32.80000000,40.00000000,120.00"));  // plan
-    EXPECT_TRUE(contains(text, "32.80000000,40.00000000,100.00"));  // iz
+    EXPECT_TRUE(contains(text, "32.80000000,40.00000000,120.00"));
+    EXPECT_TRUE(contains(text, "32.80000000,40.00000000,100.00"));
     EXPECT_TRUE(contains(text, "<name>B</name>"));
 }
 
@@ -90,7 +89,6 @@ TEST(Output, KmlEscapesWaypointNames) {
 
 TEST(Output, KmlReplacesInvalidCharacters) {
     const std::string replacement = "\xEF\xBF\xBD";
-    // Windows-1254 "ş", denetim karakteri, yarım kalmış UTF-8 ve fazla uzun kodlama.
     EXPECT_TRUE(contains(kml(mission_named("a\xFE" "b")), "<name>a" + replacement + "b</name>"));
     EXPECT_TRUE(contains(kml(mission_named("a\x01")), "<name>a" + replacement + "</name>"));
     EXPECT_TRUE(contains(kml(mission_named("a\xC5")), "<name>a" + replacement + "</name>"));

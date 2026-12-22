@@ -8,7 +8,6 @@
 
 namespace seyir {
 
-// Metnin tamamı sonlu bir sayıysa değerini verir. Dil ayarından bağımsızdır.
 inline std::optional<double> parse_number(std::string_view text) {
     double value = 0.0;
     const char* const end = text.data() + text.size();

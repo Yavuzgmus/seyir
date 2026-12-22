@@ -11,7 +11,7 @@
 namespace seyir {
 
 struct CourseGains {
-    double kp = 3.0;  // rad yatış / rad rota hatası
+    double kp = 3.0;
     double ki = 0.0;
     double kd = 0.0;
 };
@@ -19,19 +19,16 @@ struct CourseGains {
 struct SimulationConfig {
     VehicleLimits limits;
     Wind wind;
-    // İleri bakış mesafesi = süre * hava hızı. Sabit bir mesafe, yüksek hızda
-    // aracın rotanın çevresinde salınmasına yol açar.
     double lookahead_time_s = 3.0;
     double capture_radius_m = 30.0;
     CourseGains course_gains;
-    double altitude_gain = 0.5;  // (m/s) / m
+    double altitude_gain = 0.5;
     double time_step_s = 0.05;
     double max_time_s = 3600.0;
 };
 
 enum class SimulationStatus { completed, timed_out };
 
-// Açılar radyan. cross_track_m ve active_waypoint aktif bacağa aittir.
 struct TelemetrySample {
     double time_s = 0.0;
     VehicleState vehicle;
@@ -43,11 +40,9 @@ struct TelemetrySample {
 
 struct SimulationResult {
     SimulationStatus status = SimulationStatus::timed_out;
-    std::vector<TelemetrySample> telemetry;  // hiçbir zaman boş değildir
+    std::vector<TelemetrySample> telemetry;
 };
 
-// Görevi ilk waypoint'ten başlatıp son waypoint geçilene veya süre dolana kadar
-// uçurur. Geçersiz ayarlarda std::invalid_argument fırlatır.
 SimulationResult simulate(const Mission& mission, const SimulationConfig& config);
 
 }  // namespace seyir

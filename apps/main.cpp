@@ -18,11 +18,10 @@ std::string to_utf8(const wchar_t* text) {
     }
     std::string result(static_cast<std::size_t>(size), '\0');
     WideCharToMultiByte(CP_UTF8, 0, text, -1, result.data(), size, nullptr, nullptr);
-    result.pop_back();  // sondaki sıfır
+    result.pop_back();
     return result;
 }
 
-// Türkçe karakterler için konsolu UTF-8'e geçirir, çıkışta eski haline getirir.
 class Utf8Console {
 public:
     Utf8Console() : previous_(GetConsoleOutputCP()) { SetConsoleOutputCP(CP_UTF8); }

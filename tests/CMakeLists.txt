@@ -29,7 +29,6 @@ target_compile_definitions(seyir_tests PRIVATE
 # başarısız oluyor; bu yüzden testler kaynak dosyalardan bulunuyor.
 gtest_add_tests(TARGET seyir_tests)
 
-# Programın sürümü tam olarak bir kez yazdığını doğrular.
 add_test(NAME seyir_prints_version_once COMMAND seyir --version)
 string(REPLACE "." "\\." version_regex "${PROJECT_VERSION}")
 set_tests_properties(seyir_prints_version_once PROPERTIES

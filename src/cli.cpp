@@ -121,7 +121,6 @@ bool same_file(const fs::path& a, const fs::path& b) {
     return !error && full_a == full_b;
 }
 
-// Çıktının görev dosyasını veya diğer çıktıyı ezmesini önler.
 void check_paths(const Options& options) {
     for (const auto& output : {options.csv, options.kml}) {
         if (output && same_file(*output, *options.mission)) {
@@ -147,7 +146,6 @@ void warn_about_short_legs(const Mission& mission, const VehicleLimits& limits,
     }
 }
 
-// Yakalama yarıçapı ve tırmanma gecikmesi küçük farklara yol açar; bunlar normaldir.
 constexpr double kAltitudeToleranceM = 20.0;
 
 void warn_about_missed_altitudes(const Mission& mission, const SimulationResult& result,

@@ -27,7 +27,7 @@ void fly(Vehicle& vehicle, double bank, double climb, int steps) {
 TEST(Vehicle, StraightFlightCoversSpeedTimesTime) {
     const VehicleState start = start_heading(90);
     Vehicle vehicle({}, {}, start);
-    fly(vehicle, 0.0, 0.0, 1200);  // 60 s
+    fly(vehicle, 0.0, 0.0, 1200);
     EXPECT_NEAR(distance(start.position, vehicle.state().position), 1200.0, 0.01);
     EXPECT_NEAR(rad_to_deg(initial_bearing(start.position, vehicle.state().position)), 90.0,
                 0.01);
@@ -44,21 +44,19 @@ TEST(Vehicle, TurnRadiusMatchesFormula) {
         const VehicleState start = start_heading(0);
         Vehicle vehicle(limits, {}, start);
         fly(vehicle, sign * bank, 0.0, steps);
-        // Yarım tur sonunda başlangıca uzaklık çap kadardır.
         EXPECT_NEAR(distance(start.position, vehicle.state().position), 2.0 * radius,
                     0.01 * 2.0 * radius);
-        // Pozitif yatış sağa (doğuya) döndürür.
         EXPECT_GT(sign * (vehicle.state().position.lon - start.position.lon), 0.0);
     }
 }
 
 TEST(Vehicle, CrosswindDriftMatchesVectorSum) {
     const VehicleState start = start_heading(0);
-    Vehicle vehicle({}, {5.0, deg_to_rad(270)}, start);  // batıdan esiyor, doğuya iter
+    Vehicle vehicle({}, {5.0, deg_to_rad(270)}, start);
     const GroundVelocity velocity = vehicle.ground_velocity();
     EXPECT_NEAR(velocity.north, 20.0, 1e-9);
     EXPECT_NEAR(velocity.east, 5.0, 1e-9);
-    fly(vehicle, 0.0, 0.0, 200);  // 10 s
+    fly(vehicle, 0.0, 0.0, 200);
     EXPECT_NEAR(distance(start.position, vehicle.state().position),
                 10.0 * std::hypot(20.0, 5.0), 0.01);
     EXPECT_NEAR(initial_bearing(start.position, vehicle.state().position),

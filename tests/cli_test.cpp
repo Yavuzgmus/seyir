@@ -37,7 +37,6 @@ bool contains(const std::string& text, const std::string& part) {
 
 const std::string kExample = std::string(SEYIR_EXAMPLES_DIR) + "/gorev.csv";
 
-// Her teste, adında Türkçe karakter olan boş bir klasör verir.
 class Cli : public testing::Test {
 protected:
     void SetUp() override {
@@ -161,7 +160,6 @@ TEST_F(Cli, WarnsAboutUnreachableAltitudes) {
         << result.err;
     EXPECT_TRUE(contains(result.err, "Uyarı: D irtifasına")) << result.err;
     EXPECT_FALSE(contains(result.err, "B irtifasına")) << result.err;
-    // Süre dolduğunda geçilmeyen waypoint için uyarı verilmez.
     const CliResult timed_out = run({"--mission", file("dik.csv"), "--max-time", "5"});
     EXPECT_EQ(timed_out.code, 2);
     EXPECT_FALSE(contains(timed_out.err, "irtifasına")) << timed_out.err;

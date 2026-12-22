@@ -14,7 +14,6 @@ Mission parse(const std::string& text) {
     return parse_mission(input);
 }
 
-// Hatanın verilen satırda ve mesajda beklenen metinle oluştuğunu doğrular.
 void expect_error(const std::string& text, std::size_t line, const std::string& part) {
     SCOPED_TRACE(text);
     try {
@@ -91,7 +90,6 @@ TEST(Mission, RejectsTooFewWaypoints) {
 TEST(Mission, RejectsConsecutiveSamePosition) {
     expect_error(kHeader + "A,1,2,3\nB,1,2,50\n", 3, "aynı konumda");
     expect_error(kHeader + "A,1,180,3\nB,1,-180,3\n", 3, "aynı konumda");
-    // Art arda değilse aynı noktaya dönülebilir.
     EXPECT_EQ(parse(kHeader + "A,1,2,3\nB,2,2,3\nA,1,2,3\n").size(), 3u);
 }
 
