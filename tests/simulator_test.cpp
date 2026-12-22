@@ -38,7 +38,7 @@ TEST(Simulator, CompletesExampleWithoutWind) {
     const TelemetrySample& last = result.telemetry.back();
     EXPECT_EQ(last.active_waypoint, mission.size() - 1);
     EXPECT_LE(distance(last.vehicle.position, mission.back().position),
-              config.guidance.capture_radius_m);
+              config.capture_radius_m);
     EXPECT_NEAR(last.vehicle.altitude_m, mission.back().altitude_m, 2.0);
     const double ideal_s = route_length(mission) / config.limits.airspeed;
     EXPECT_NEAR(last.time_s, ideal_s, 0.1 * ideal_s);
@@ -112,7 +112,7 @@ TEST(Simulator, CompletesWhenWaypointsAreTighterThanTurnRadius) {
                            destination(mission.back().position, bearing, 40.0), 100.0});
     }
     SimulationConfig config;
-    config.guidance.capture_radius_m = 5.0;
+    config.capture_radius_m = 5.0;
     EXPECT_EQ(simulate(mission, config).status, SimulationStatus::completed);
 }
 
@@ -131,5 +131,6 @@ TEST(Simulator, RejectsInvalidConfig) {
         c.max_time_s = std::numeric_limits<double>::infinity();
     });
     rejects([](SimulationConfig& c) { c.altitude_gain = -1.0; });
+    rejects([](SimulationConfig& c) { c.lookahead_time_s = 0.0; });
     EXPECT_THROW(simulate({}, {}), std::invalid_argument);
 }

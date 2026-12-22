@@ -93,7 +93,7 @@ Tüm mantık `seyir_core` kütüphanesinde durur, `main.cpp` yalnızca onu çağ
 - **Birimler:** İçeride metre, saniye ve radyan; dosyalarda ve ekranda derece kullanılır. Yön 0° kuzey, saat yönünde artar.
 - **Mesafe:** Haversine, dünya yarıçapı R = 6 371 000 m.
 - **Rotadan sapma:** `e`, rota çizgisinin sağında pozitiftir.
-- **İstenen yer rotası:** `χ_d = χ_bacak − atan(e / L)`. `L` ileri bakış mesafesidir; küçüldükçe araç çizgiye daha sert döner.
+- **İstenen yer rotası:** `χ_d = χ_bacak − atan(e / L)`. `L` ileri bakış mesafesidir ve hava hızıyla orantılıdır (`L = 3 s × V`); küçüldükçe araç çizgiye daha sert döner.
 - **Denetim:** PID, `χ_d` ile gerçek yer rotası arasındaki farktan yatış açısı `φ` üretir. Fark her zaman ±180° aralığına indirgenir.
 - **Dönüş:** `ψ' = g · tan(φ) / V`. `V` hava hızıdır ve sabittir.
 - **Rüzgâr:** Yer hızı, hava hızı vektörü ile rüzgâr vektörünün toplamıdır. Rüzgâr hızı hava hızından küçük olmalıdır.
@@ -137,7 +137,33 @@ seyir --mission gorev.csv --speed 20 --wind-speed 5 --wind-from 270 --csv ucus.c
 | Çalışma zamanında harici kütüphane yok | CSV ve KML yazmak için standart kütüphane yeterli |
 | Sabit zaman adımı | Sonuçların tekrarlanabilir olması için (G5) |
 
-## 11. Riskler
+## 11. Varsayılan ayarlar ve ölçümler
+
+| Ayar | Değer |
+| --- | --- |
+| PID | Kp = 3, Ki = 0, Kd = 0 |
+| İleri bakış süresi | 3 s |
+| Yakalama yarıçapı | 30 m |
+| En büyük yatış / tırmanma | 35° / 3 m/s |
+| Zaman adımı | 0,05 s |
+
+Integral terimi gerekmez, çünkü güdüm burnun yönünü değil yer rotasını izler; rüzgârın etkisi bu ölçümün içindedir.
+
+Ayarlar 12, 20, 35 ve 60 m/s hızda, hava hızının %25'i kadar rüzgâr sekiz yönden eserken taranarak seçildi. İlk ayar (Kp = 1,5 ve sabit 60 m ileri bakış) 60 m/s hızda rotaya oturmuyor, bacağın son çeyreğinde 130 m sapıyordu. Yeni ayarda bu değer 0,5 m'dir.
+
+20 m/s hava hızında örnek görevler:
+
+| Görev | Rüzgâr | Süre | Ortalama sapma | En büyük sapma |
+| --- | --- | --- | --- | --- |
+| `gorev.csv` | Yok | 238,7 s | 2,2 m | 29,9 m |
+| `gorev.csv` | 5 m/s, batıdan | 251,8 s | 3,1 m | 53,8 m |
+| `duz-bacak.csv` | 5 m/s, yandan | 153,4 s | 0,1 m | 2,4 m |
+| `keskin-donus.csv` | Yok | 316,4 s | 8,9 m | 116,5 m |
+| `keskin-donus.csv` | 5 m/s, batıdan | 319,7 s | 9,1 m | 137,2 m |
+
+En büyük sapmalar dönüşlerde oluşur: araç, dönüş yarıçapı (bu hızda en az 58 m) nedeniyle köşeyi keskin alamaz. Her bacağın ikinci yarısında sapma 1 cm'nin altındadır.
+
+## 12. Riskler
 
 | Risk | Önlem |
 | --- | --- |

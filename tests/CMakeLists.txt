@@ -18,6 +18,7 @@ add_executable(seyir_tests
   mission_test.cpp
   output_test.cpp
   pid_test.cpp
+  scenario_test.cpp
   simulator_test.cpp
   vehicle_test.cpp
   version_test.cpp)

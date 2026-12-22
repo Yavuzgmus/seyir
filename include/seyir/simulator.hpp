@@ -11,7 +11,7 @@
 namespace seyir {
 
 struct CourseGains {
-    double kp = 1.5;  // rad yatış / rad rota hatası
+    double kp = 3.0;  // rad yatış / rad rota hatası
     double ki = 0.0;
     double kd = 0.0;
 };
@@ -19,7 +19,10 @@ struct CourseGains {
 struct SimulationConfig {
     VehicleLimits limits;
     Wind wind;
-    GuidanceConfig guidance;
+    // İleri bakış mesafesi = süre * hava hızı. Sabit bir mesafe, yüksek hızda
+    // aracın rotanın çevresinde salınmasına yol açar.
+    double lookahead_time_s = 3.0;
+    double capture_radius_m = 30.0;
     CourseGains course_gains;
     double altitude_gain = 0.5;  // (m/s) / m
     double time_step_s = 0.05;
