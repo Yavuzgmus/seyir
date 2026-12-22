@@ -2,7 +2,7 @@
 
 Waypoint listesinden rota çıkaran ve sabit kanatlı bir İHA'nın bu rotayı rüzgâr altında takip etmesini simüle eden C++17 konsol uygulaması. Uçuşu CSV ve KML olarak kaydeder.
 
-> **Durum:** Geliştirme aşamasında. Kodda şu an yalnızca sürüm yazdıran iskelet var.
+> **Durum:** Geliştirme aşamasında. Modüller yazılıyor; program henüz yalnızca sürümünü yazdırıyor.
 
 ## Dokümanlar
 
