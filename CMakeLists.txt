@@ -17,7 +17,9 @@ else()
     $<$<BOOL:${SEYIR_WARNINGS_AS_ERRORS}>:-Werror>)
 endif()
 
-add_library(seyir_core STATIC src/version.cpp)
+add_library(seyir_core STATIC
+  src/geo.cpp
+  src/version.cpp)
 target_include_directories(seyir_core PUBLIC include)
 target_compile_definitions(seyir_core PRIVATE SEYIR_VERSION="${PROJECT_VERSION}")
 target_link_libraries(seyir_core PRIVATE seyir_warnings)
