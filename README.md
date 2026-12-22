@@ -2,7 +2,7 @@
 
 Waypoint listesinden rota çıkaran ve sabit kanatlı bir İHA'nın bu rotayı rüzgâr altında takip etmesini simüle eden C++17 konsol uygulaması. Uçuşu CSV ve KML olarak kaydeder.
 
-> **Durum:** Geliştirme aşamasında. Modüller yazılıyor; program henüz yalnızca sürümünü yazdırıyor.
+> **Durum:** Geliştirme aşamasında; v1.0.0'a hazırlanıyor.
 
 ## Dokümanlar
 
@@ -20,3 +20,13 @@ ctest --preset default
 ```
 
 Program Windows'ta `build/Release/seyir.exe`, Linux'ta `build/seyir` yolunda oluşur. Visual Studio 2022'de **Dosya > Aç > Klasör** ile repo klasörünü doğrudan da açabilirsiniz.
+
+## Kullanım
+
+Windows'ta:
+
+```
+build\Release\seyir.exe --mission examples\gorev.csv --wind-speed 5 --wind-from 270 --csv ucus.csv --kml ucus.kml
+```
+
+Tüm seçenekler için `--help` kullanın. Çıkış kodları: 0 tamamlandı, 1 hata, 2 zaman aşımı.
