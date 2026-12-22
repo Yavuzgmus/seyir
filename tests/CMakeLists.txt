@@ -13,6 +13,7 @@ include(GoogleTest)
 
 add_executable(seyir_tests
   geo_test.cpp
+  pid_test.cpp
   version_test.cpp)
 target_link_libraries(seyir_tests PRIVATE seyir_core seyir_warnings GTest::gtest_main)
 target_compile_definitions(seyir_tests PRIVATE

@@ -19,6 +19,7 @@ endif()
 
 add_library(seyir_core STATIC
   src/geo.cpp
+  src/pid.cpp
   src/version.cpp)
 target_include_directories(seyir_core PUBLIC include)
 target_compile_definitions(seyir_core PRIVATE SEYIR_VERSION="${PROJECT_VERSION}")
