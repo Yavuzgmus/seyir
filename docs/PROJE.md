@@ -117,7 +117,9 @@ WP3,39.9100,32.8150,120
 t,lat,lon,alt,heading,course,ground_speed,bank,cross_track,active_wp
 ```
 
-**KML** (çıktı): Planlanan rota ile uçulan iz iki ayrı çizgi olarak yazılır ve Google Earth'te açılabilir.
+Açılar derece, uzunluklar metre, hızlar m/s cinsindendir. `active_wp`, hedef waypoint'in görev dosyasındaki sırasıdır ve 1'den başlar.
+
+**KML** (çıktı): Waypoint'ler ile planlanan rota ve uçulan iz yazılır; dosya Google Earth'te açılabilir. İrtifalar yerden yükseklik olarak gösterilir.
 
 ## 9. Planlanan kullanım
 
