@@ -86,7 +86,7 @@ Tüm mantık `seyir_core` kütüphanesinde durur, `main.cpp` yalnızca onu çağ
 | `guidance` | Aktif bacak, rotadan sapma, waypoint geçişi | `geo`, `mission` |
 | `simulator` | Sabit adımlı döngü ve bitiş koşulları | Yukarıdakilerin hepsi |
 | `output` | CSV, KML ve özet | `simulator` |
-| `cli` | Komut satırı seçenekleri | Yok |
+| `cli` | Komut satırı seçenekleri, uyarılar ve çıkış kodları | `mission`, `simulator`, `output` |
 
 ## 7. Hesap modeli
 
@@ -99,6 +99,11 @@ Tüm mantık `seyir_core` kütüphanesinde durur, `main.cpp` yalnızca onu çağ
 - **Rüzgâr:** Yer hızı, hava hızı vektörü ile rüzgâr vektörünün toplamıdır. Rüzgâr hızı hava hızından küçük olmalıdır.
 - **İrtifa:** Hedef irtifa bacağın iki ucu arasında doğrusal değişir. Tırmanma hızı, irtifa farkıyla orantılıdır ve araç sınırına kırpılır.
 - **Waypoint geçişi:** Araç yakalama yarıçapına girince veya waypoint'ten geçen dik çizgiyi aşınca sonraki bacağa geçilir. İkinci koşul, ıskalanan waypoint'in çevresinde sonsuz dönmeyi önler.
+
+**Bilinen sınırlamalar:**
+
+- Kutupların üzerinden geçen rotalar desteklenmez; yön kuzeye göre ölçüldüğü için araç kutbu geçemez ve simülasyon zaman aşımına uğrar.
+- Tırmanma sınırına göre çok dik bacaklarda hedef irtifaya ulaşılamaz. Görev yine tamamlanır, ancak irtifa farkı 20 m'yi aşarsa program uyarı verir.
 
 ## 8. Dosya biçimleri
 
@@ -167,6 +172,6 @@ En büyük sapmalar dönüşlerde oluşur: araç, dönüş yarıçapı (bu hızd
 
 | Risk | Önlem |
 | --- | --- |
-| PID ayarı bazı hız ve rüzgâr değerlerinde salınım yapar | İP-11'de farklı rüzgâr senaryoları testle ölçülür |
+| PID ayarı bazı hız ve rüzgâr değerlerinde salınım yapar | Farklı hız ve rüzgâr senaryoları her değişiklikte CI'da test edilir |
 | 0°/360° geçişinde ters yöne dönüş | Açı normalleştirme tek fonksiyonda toplanır ve sınır değerleriyle test edilir |
 | Çok yakın waypoint'ler dönüş yarıçapına sığmaz | Görev reddedilmez, uyarı verilir; dik çizgi koşulu ilerlemeyi sağlar |

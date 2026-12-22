@@ -38,8 +38,8 @@ flowchart LR
 Amaç, kapsam, mimari, akış şemaları ve iş paketleri.
 
 **Bitti sayılır**
-- [ ] `docs/PROJE.md` ve `docs/IS_PAKETLERI.md` `main` dalında
-- [ ] Şemalar GitHub'da hatasız görüntüleniyor
+- [x] `docs/PROJE.md` ve `docs/IS_PAKETLERI.md` `main` dalında
+- [x] Şemalar GitHub'da hatasız görüntüleniyor
 
 ## İP-02: CMake iskeleti, GoogleTest ve CI
 
@@ -48,10 +48,10 @@ Amaç, kapsam, mimari, akış şemaları ve iş paketleri.
 `seyir_core` kütüphanesi, `seyir` programı ve test hedefi. `.sln` ve `.vcxproj` dosyaları kaldırılır.
 
 **Bitti sayılır**
-- [ ] `cmake` ile yapılandırma, derleme ve `ctest` Windows'ta hatasız
-- [ ] GitHub Actions Windows ve Ubuntu'da derleyip testleri çalıştırıyor
-- [ ] Derleyici uyarıları hata sayılıyor
-- [ ] Program sürümü bir kez yazıyor (şu an iki kez yazıyor)
+- [x] `cmake` ile yapılandırma, derleme ve `ctest` Windows'ta hatasız
+- [x] GitHub Actions Windows ve Ubuntu'da derleyip testleri çalıştırıyor
+- [x] Derleyici uyarıları hata sayılıyor
+- [x] Program sürümü bir kez yazıyor (şu an iki kez yazıyor)
 
 ## İP-03: Coğrafi hesaplar (geo)
 
@@ -60,10 +60,10 @@ Amaç, kapsam, mimari, akış şemaları ve iş paketleri.
 Mesafe, başlangıç yönü, varış noktası ve açı normalleştirme.
 
 **Bitti sayılır**
-- [ ] 1° enlem farkı 111 195 m (±1 m) veriyor
-- [ ] Kuzey, doğu, güney, batı yönleri 0°, 90°, 180°, 270° çıkıyor
-- [ ] Varış noktası hesabı mesafe ve yön hesabıyla tutarlı
-- [ ] 0°/360° ve ±180° sınırları test edildi
+- [x] 1° enlem farkı 111 195 m (±1 m) veriyor
+- [x] Kuzey, doğu, güney, batı yönleri 0°, 90°, 180°, 270° çıkıyor
+- [x] Varış noktası hesabı mesafe ve yön hesabıyla tutarlı
+- [x] 0°/360° ve ±180° sınırları test edildi
 
 ## İP-04: Görev dosyası okuma ve doğrulama (mission)
 
@@ -72,10 +72,10 @@ Mesafe, başlangıç yönü, varış noktası ve açı normalleştirme.
 CSV görev dosyasını waypoint listesine çevirir.
 
 **Bitti sayılır**
-- [ ] Geçerli dosya doğru okunuyor (LF, CRLF ve UTF-8 BOM dahil)
-- [ ] Eksik sütun, sayı olmayan değer ve aralık dışı koordinat satır numarasıyla bildiriliyor
-- [ ] İkiden az waypoint ve art arda aynı konum reddediliyor
-- [ ] `examples/` altında en az bir örnek görev var
+- [x] Geçerli dosya doğru okunuyor (LF, CRLF ve UTF-8 BOM dahil)
+- [x] Eksik sütun, sayı olmayan değer ve aralık dışı koordinat satır numarasıyla bildiriliyor
+- [x] İkiden az waypoint ve art arda aynı konum reddediliyor
+- [x] `examples/` altında en az bir örnek görev var
 
 ## İP-05: Araç modeli ve rüzgâr (vehicle)
 
@@ -84,10 +84,10 @@ CSV görev dosyasını waypoint listesine çevirir.
 Sabit hava hızlı kinematik model; yatış ve tırmanma sınırları, sabit rüzgâr.
 
 **Bitti sayılır**
-- [ ] Rüzgârsız düz uçuşta gidilen yol hız × süre ile uyuşuyor
-- [ ] Sabit yatışta dönüş yarıçapı `V² / (g · tan φ)` değerine %1 içinde yakın
-- [ ] Yan rüzgârda sürüklenme vektör toplamıyla uyuşuyor
-- [ ] Sınırları aşan komutlar kırpılıyor
+- [x] Rüzgârsız düz uçuşta gidilen yol hız × süre ile uyuşuyor
+- [x] Sabit yatışta dönüş yarıçapı `V² / (g · tan φ)` değerine %1 içinde yakın
+- [x] Yan rüzgârda sürüklenme vektör toplamıyla uyuşuyor
+- [x] Sınırları aşan komutlar kırpılıyor
 
 ## İP-06: PID denetleyici (pid)
 
@@ -96,9 +96,9 @@ Sabit hava hızlı kinematik model; yatış ve tırmanma sınırları, sabit rü
 Çıkış sınırı ve integral birikme koruması olan genel PID.
 
 **Bitti sayılır**
-- [ ] P, I ve D terimleri ayrı ayrı test edildi
-- [ ] Çıkış sınırda kaldığında integral büyümüyor
-- [ ] `reset()` sonrası önceki durumdan iz kalmıyor
+- [x] P, I ve D terimleri ayrı ayrı test edildi
+- [x] Çıkış sınırda kaldığında integral büyümüyor
+- [x] `reset()` sonrası önceki durumdan iz kalmıyor
 
 ## İP-07: Güdüm ve waypoint geçişi (guidance)
 
@@ -107,10 +107,10 @@ Sabit hava hızlı kinematik model; yatış ve tırmanma sınırları, sabit rü
 Aktif bacağı seçer, rotadan sapmayı ve istenen yer rotasını hesaplar.
 
 **Bitti sayılır**
-- [ ] Çizginin sağında sapma pozitif, solunda negatif
-- [ ] Çizginin üzerinde istenen rota bacağın yönüne eşit
-- [ ] Yakalama yarıçapı ve dik çizgi koşulları ayrı ayrı test edildi
-- [ ] Son waypoint'ten sonra görev bitti bilgisi veriliyor
+- [x] Çizginin sağında sapma pozitif, solunda negatif
+- [x] Çizginin üzerinde istenen rota bacağın yönüne eşit
+- [x] Yakalama yarıçapı ve dik çizgi koşulları ayrı ayrı test edildi
+- [x] Son waypoint'ten sonra görev bitti bilgisi veriliyor
 
 ## İP-08: Simülasyon döngüsü (simulator)
 
@@ -119,10 +119,10 @@ Aktif bacağı seçer, rotadan sapmayı ve istenen yer rotasını hesaplar.
 Modülleri sabit zaman adımıyla birleştirir ve telemetriyi toplar.
 
 **Bitti sayılır**
-- [ ] Rüzgârsız örnek görev tamamlanıyor
-- [ ] Aynı girdiyle iki çalıştırma birebir aynı telemetriyi veriyor
-- [ ] Tamamlanamayan görev süre sınırında duruyor
-- [ ] Rüzgâr hızı hava hızına eşit veya büyükse başlamadan hata veriliyor
+- [x] Rüzgârsız örnek görev tamamlanıyor
+- [x] Aynı girdiyle iki çalıştırma birebir aynı telemetriyi veriyor
+- [x] Tamamlanamayan görev süre sınırında duruyor
+- [x] Rüzgâr hızı hava hızına eşit veya büyükse başlamadan hata veriliyor
 
 ## İP-09: CSV, KML ve özet çıktıları (output)
 
@@ -131,10 +131,10 @@ Modülleri sabit zaman adımıyla birleştirir ve telemetriyi toplar.
 Telemetri CSV'si, planlanan ve uçulan rotayı içeren KML, ekran özeti.
 
 **Bitti sayılır**
-- [ ] CSV başlığı ve sütunları dokümandakiyle aynı
-- [ ] KML geçerli XML; waypoint adlarındaki özel karakterler kaçırılıyor
-- [ ] Özet; durum, süre, uçulan mesafe, ortalama ve en büyük sapmayı gösteriyor
-- [ ] Yazılamayan dosya hata olarak bildiriliyor
+- [x] CSV başlığı ve sütunları dokümandakiyle aynı
+- [x] KML geçerli XML; waypoint adlarındaki özel karakterler kaçırılıyor
+- [x] Özet; durum, süre, uçulan mesafe, ortalama ve en büyük sapmayı gösteriyor
+- [x] Yazılamayan dosya hata olarak bildiriliyor
 
 ## İP-10: Komut satırı arayüzü (cli)
 
@@ -143,10 +143,10 @@ Telemetri CSV'si, planlanan ve uçulan rotayı içeren KML, ekran özeti.
 Seçenekler, `--help`, `--version` ve çıkış kodları.
 
 **Bitti sayılır**
-- [ ] Program tek komutla görev dosyasından çıktılara gidiyor
-- [ ] Bilinmeyen seçenek ve hatalı değer anlaşılır mesaj veriyor
-- [ ] Çıkış kodları: 0 tamamlandı, 1 hata, 2 zaman aşımı
-- [ ] Windows konsolunda Türkçe karakterler düzgün görünüyor
+- [x] Program tek komutla görev dosyasından çıktılara gidiyor
+- [x] Bilinmeyen seçenek ve hatalı değer anlaşılır mesaj veriyor
+- [x] Çıkış kodları: 0 tamamlandı, 1 hata, 2 zaman aşımı
+- [x] Windows konsolunda Türkçe karakterler düzgün görünüyor
 
 ## İP-11: Uçtan uca senaryolar ve PID ayarı
 
@@ -155,9 +155,9 @@ Seçenekler, `--help`, `--version` ve çıkış kodları.
 Rüzgârsız, yan rüzgârlı ve keskin dönüşlü görevlerle doğrulama.
 
 **Bitti sayılır**
-- [ ] Üç senaryo CI'da test olarak çalışıyor
-- [ ] Hava hızının %25'i kadar yan rüzgârda, uzun düz bacakta yerleşmiş sapma 5 m'nin altında
-- [ ] Varsayılan PID değerleri ve ölçülen sonuçlar dokümana yazıldı
+- [x] Üç senaryo CI'da test olarak çalışıyor
+- [x] Hava hızının %25'i kadar yan rüzgârda, uzun düz bacakta yerleşmiş sapma 5 m'nin altında
+- [x] Varsayılan PID değerleri ve ölçülen sonuçlar dokümana yazıldı
 
 ## İP-12: Kullanım kılavuzu ve v1.0.0 sürümü
 
@@ -166,6 +166,6 @@ Rüzgârsız, yan rüzgârlı ve keskin dönüşlü görevlerle doğrulama.
 README'nin tamamlanması ve ilk sürümün yayımlanması.
 
 **Bitti sayılır**
-- [ ] README'deki komutlar temiz bir kopyada denendi
-- [ ] README'de örnek çıktı ve CI rozeti var
-- [ ] `v1.0.0` etiketi ve Windows programını içeren GitHub sürümü yayımlandı
+- [x] README'deki komutlar temiz bir kopyada denendi
+- [x] README'de örnek çıktı ve CI rozeti var
+- [x] `v1.0.0` etiketi ve Windows programını içeren GitHub sürümü yayımlandı
