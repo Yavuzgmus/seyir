@@ -56,11 +56,7 @@ double parse_degrees(std::string_view text, const std::string& column, int limit
 }
 
 bool is_header(std::string_view line) {
-    std::string joined;
-    for (const auto field : split(line)) {
-        joined.append(joined.empty() ? "" : ",").append(field);
-    }
-    return joined == kHeader;
+    return split(line) == split(kHeader);
 }
 
 Waypoint parse_waypoint(std::string_view line, std::size_t number) {

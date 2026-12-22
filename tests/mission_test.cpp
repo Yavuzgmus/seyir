@@ -60,6 +60,8 @@ TEST(Mission, AcceptsRangeLimits) {
 TEST(Mission, ReportsWrongHeader) {
     expect_error("WP1,1,2,3\nWP2,2,2,3\n", 1, "başlık");
     expect_error("\nname,lon,lat,alt\n", 2, "başlık");
+    expect_error(",name,lat,lon,alt\nA,1,2,3\nB,2,2,3\n", 1, "başlık");
+    expect_error("name,lat,lon,alt,\nA,1,2,3\nB,2,2,3\n", 1, "başlık");
 }
 
 TEST(Mission, ReportsWrongColumnCount) {
