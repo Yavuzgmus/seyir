@@ -1,11 +1,11 @@
 #include "seyir/mission.hpp"
 
-#include <charconv>
 #include <cmath>
 #include <fstream>
 #include <string_view>
-#include <system_error>
 #include <utility>
+
+#include "parse_number.hpp"
 
 namespace seyir {
 namespace {
@@ -36,19 +36,17 @@ std::vector<std::string_view> split(std::string_view line) {
     }
 }
 
-double parse_number(std::string_view text, const std::string& column, std::size_t line) {
-    double value = 0.0;
-    const char* const end = text.data() + text.size();
-    const auto [parsed_to, error] = std::from_chars(text.data(), end, value);
-    if (error != std::errc{} || parsed_to != end || !std::isfinite(value)) {
+double parse_field(std::string_view text, const std::string& column, std::size_t line) {
+    const auto value = parse_number(text);
+    if (!value) {
         throw MissionError(column + " sayı değil: '" + std::string(text) + "'", line);
     }
-    return value;
+    return *value;
 }
 
 double parse_degrees(std::string_view text, const std::string& column, int limit,
                      std::size_t line) {
-    const double value = parse_number(text, column, line);
+    const double value = parse_field(text, column, line);
     if (std::abs(value) > limit) {
         throw MissionError(column + " -" + std::to_string(limit) + " ile " +
                                std::to_string(limit) + " arasında olmalı: " +
@@ -79,7 +77,7 @@ Waypoint parse_waypoint(std::string_view line, std::size_t number) {
     return {std::string(fields[0]),
             {parse_degrees(fields[1], "lat", 90, number),
              parse_degrees(fields[2], "lon", 180, number)},
-            parse_number(fields[3], "alt", number)};
+            parse_field(fields[3], "alt", number)};
 }
 
 }  // namespace

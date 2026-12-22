@@ -12,6 +12,7 @@ FetchContent_MakeAvailable(googletest)
 include(GoogleTest)
 
 add_executable(seyir_tests
+  cli_test.cpp
   geo_test.cpp
   guidance_test.cpp
   mission_test.cpp
@@ -29,7 +30,7 @@ target_compile_definitions(seyir_tests PRIVATE
 gtest_add_tests(TARGET seyir_tests)
 
 # Programın sürümü tam olarak bir kez yazdığını doğrular.
-add_test(NAME seyir_prints_version_once COMMAND seyir)
+add_test(NAME seyir_prints_version_once COMMAND seyir --version)
 string(REPLACE "." "\\." version_regex "${PROJECT_VERSION}")
 set_tests_properties(seyir_prints_version_once PROPERTIES
   PASS_REGULAR_EXPRESSION "^Seyir v${version_regex}[\r\n]*$")

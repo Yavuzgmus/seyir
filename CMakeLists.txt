@@ -18,6 +18,7 @@ else()
 endif()
 
 add_library(seyir_core STATIC
+  src/cli.cpp
   src/geo.cpp
   src/guidance.cpp
   src/mission.cpp
