@@ -13,10 +13,12 @@ include(GoogleTest)
 
 add_executable(seyir_tests
   geo_test.cpp
+  mission_test.cpp
   pid_test.cpp
   version_test.cpp)
 target_link_libraries(seyir_tests PRIVATE seyir_core seyir_warnings GTest::gtest_main)
 target_compile_definitions(seyir_tests PRIVATE
+  SEYIR_EXAMPLES_DIR="${PROJECT_SOURCE_DIR}/examples"
   SEYIR_EXPECTED_VERSION="${PROJECT_VERSION}")
 # gtest_discover_tests, derleme yolunda ASCII dışı karakter varken Windows'ta
 # başarısız oluyor; bu yüzden testler kaynak dosyalardan bulunuyor.
